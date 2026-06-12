@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Siddhi Khandelwal — Developer & Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0E1A;
+    --bg2: #0F1524;
+    --teal: #00D4AA;
+    --teal-dim: rgba(0, 212, 170, 0.12);
+    --teal-glow: rgba(0, 212, 170, 0.25);
+    --slate: #8892A4;
+    --body: #C8D0DE;
+    --white: #E8EDF5;
+    --border: rgba(255,255,255,0.07);
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --text: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--slate);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+  .hero-name span { color: var(--teal); }
+
+  /* Terminal typing block */
+  .terminal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--slate);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+  .terminal-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FEBC2E; }
+  .dot-g { background: #28C840; }
+  .term-line { margin-bottom: 0.35rem; }
+  .term-prompt { color: var(--teal); }
+  .term-cmd { color: var(--white); }
+  .term-out { color: var(--slate); padding-left: 1ch; }
+  .term-out.hi { color: var(--body); }
+  #cursor {
+    display: inline-block;
+    width: 7px; height: 1em;
+    background: var(--teal);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.0s;
+  }
+  .btn {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.7rem 1.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #0A0E1A;
+  }
+  .btn-primary:hover { background: #00f0c4; transform: translateY(-1px); box-shadow: 0 8px 24px var(--teal-glow); }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--body);
+  }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* grid glow bg */
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-text p { color: var(--body); margin-bottom: 1rem; font-size: 0.97rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--white); font-weight: 500; }
+
+  .stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .stack-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+  .stack-item::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ── WORK ── */
+  #work { border-top: 1px solid var(--border); }
+  .work-items { display: flex; flex-direction: column; gap: 1.5rem; }
+  .work-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+    background: var(--bg2);
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--teal);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.25s ease;
+  }
+  .work-card:hover { border-color: rgba(0,212,170,0.3); transform: translateX(4px); }
+  .work-card:hover::before { transform: scaleY(1); }
+  .work-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .work-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--white);
+  }
+  .work-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: var(--teal-dim);
+    border: 1px solid rgba(0,212,170,0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .work-desc {
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+  .work-meta {
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: rgba(136,146,164,0.6);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { border-top: 1px solid var(--border); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    background: var(--bg2);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .project-card:hover {
+    border-color: rgba(0,212,170,0.35);
+    box-shadow: 0 0 28px rgba(0,212,170,0.07);
+  }
+  .project-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .project-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.55;
+  }
+  .project-tech {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tech-badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--slate);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+  }
+
+  /* ── GOALS ── */
+  #goals { border-top: 1px solid var(--border); }
+  .goals-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .goal-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    background: var(--bg2);
+  }
+  .goal-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .goal-card-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .goal-card-text {
+    font-size: 0.82rem;
+    color: var(--slate);
+    line-height: 1.55;
+  }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 1px solid var(--border); }
+  .contact-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .contact-left { max-width: 480px; }
+  .contact-left p { font-size: 0.95rem; color: var(--body); margin-bottom: 1.5rem; }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--teal); }
+  .contact-link-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(136,146,164,0.5);
+    width: 70px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: rgba(136,146,164,0.4);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 5rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .goals-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* ── FLOATING BOT ── */
+  #bot-wrap {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  #bot-wrap:active { cursor: grabbing; }
+
+  #bot-bubble {
+    position: absolute;
+    bottom: 110px;
+    right: 0;
+    background: #0F1524;
+    border: 1px solid rgba(0,212,170,0.4);
+    border-radius: 14px 14px 4px 14px;
+    padding: 0.6rem 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #00D4AA;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  #bot-bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  #bot-svg {
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(0 0 12px rgba(0,212,170,0.4));
+    transition: filter 0.2s;
+  }
+  #bot-wrap:hover #bot-svg {
+    filter: drop-shadow(0 0 22px rgba(0,212,170,0.7));
+  }
+
+  nav, section, footer { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bot-wrap">
+  <div id="bot-bubble" id="bot-bubble">hello! 👋</div>
+  <svg id="bot-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <!-- antenna -->
+    <line x1="40" y1="8" x2="40" y2="18" stroke="#00D4AA" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="40" cy="6" r="3.5" fill="#00D4AA" id="bot-antenna-dot"/>
+    <!-- head -->
+    <rect x="14" y="18" width="52" height="38" rx="13" fill="#0F1524" stroke="#00D4AA" stroke-width="1.8"/>
+    <!-- eyes -->
+    <circle cx="29" cy="34" r="5.5" fill="#00D4AA" id="bot-eye-l" opacity="0.9"/>
+    <circle cx="51" cy="34" r="5.5" fill="#00D4AA" id="bot-eye-r" opacity="0.9"/>
+    <circle cx="31" cy="32.5" r="2" fill="#0A0E1A"/>
+    <circle cx="53" cy="32.5" r="2" fill="#0A0E1A"/>
+    <!-- mouth -->
+    <path id="bot-mouth" d="M28 44 Q40 50 52 44" stroke="#00D4AA" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- body -->
+    <rect x="22" y="58" width="36" height="16" rx="8" fill="#0F1524" stroke="#00D4AA" stroke-width="1.5"/>
+    <!-- chest light -->
+    <circle cx="40" cy="66" r="3" fill="#00D4AA" opacity="0.6" id="bot-chest"/>
+    <!-- arms -->
+    <rect x="6" y="60" width="14" height="8" rx="4" fill="#0F1524" stroke="#00D4AA" stroke-width="1.5"/>
+    <rect x="60" y="60" width="14" height="8" rx="4" fill="#0F1524" stroke="#00D4AA" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<nav>
+  <span class="nav-logo">siddhi@dev:~$</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Contributions</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <p class="hero-eyebrow">// B.Tech CSE · AI / ML / Data Science</p>
+  <h1 class="hero-name">Siddhi<br /><span>Khandelwal.</span></h1>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div id="term-content"></div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="https://github.com/sid200727" class="btn btn-primary" target="_blank" rel="noopener">
+      ↗ GitHub
+    </a>
+    <a href="#work" class="btn btn-ghost">View Contributions</a>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <p class="section-label reveal">// whoami</p>
+  <h2 class="section-title reveal">Building distributed systems,<br/>one PR at a time.</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a first-year B.Tech student in <strong>Computer Science (AI, ML & Data Science)</strong> at Polaris School of Technology, Bengaluru — currently contributing to production open-source infrastructure used by enterprises worldwide.</p>
+      <p>My focus is on <strong>distributed systems, cryptographic policy engines, and storage layers</strong>. I contribute independently to <strong>Hyperledger Labs</strong> (fabric-token-sdk, fabric-smart-client) under IBM Research maintainers, and am expanding into the <strong>CNCF ecosystem</strong> (Volcano, Chaos Mesh, Karmada).</p>
+      <p>Long-term, I'm building toward <strong>postgraduate research in robotics</strong> at ETH Zürich, TU Munich, or RWTH Aachen — bridging software systems and physical intelligence.</p>
+    </div>
+    <div>
+      <p class="section-label" style="margin-bottom:1rem;">// stack</p>
+      <div class="stack-list">
+        <div class="stack-item">Go · Python · JavaScript / TypeScript</div>
+        <div class="stack-item">React.js · Django · REST APIs</div>
+        <div class="stack-item">Hyperledger Fabric · gRPC · SQL</div>
+        <div class="stack-item">Express.js · PostgreSQL</div>
+        <div class="stack-item">Kubernetes / CNCF ecosystem</div>
+        <div class="stack-item">ASN.1 · Cryptographic policy engines</div>
+        <div class="stack-item">ROS 2 (learning) · Arduino</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORK / CONTRIBUTIONS ── -->
+<section id="work">
+  <p class="section-label reveal">// open-source</p>
+  <h2 class="section-title reveal">Contributions to production infra.</h2>
+  <div class="work-items">
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-title">fabric-token-sdk · Pluggable KVS Backends</span>
+        <span class="work-tag">PR #1778 · In Review</span>
+      </div>
+      <p class="work-desc">Introduced a pluggable key-value store abstraction for the NFT uniqueness service — enabling in-memory and SQL backends behind a single interface. Propagated <code>context.Context</code> through all KVS calls, wired DIG dependency injection for <code>*uniqueness.Service</code>, and authored unit tests for <code>GetService</code>.</p>
+      <p class="work-meta">hyperledger-labs/fabric-token-sdk · IBM Research</p>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-title">fabric-token-sdk · Policy-Based Identity v2</span>
+        <span class="work-tag">PR #1597 · Draft</span>
+      </div>
+      <p class="work-desc">Architected a complete <code>boolpolicy</code> package: recursive descent parser for boolean identity policies, ASN.1 serialization, sparse signature envelopes, and a <code>TypedIdentityDeserializer</code>. Added integration tests T14/T15 covering policy evaluation end-to-end.</p>
+      <p class="work-meta">hyperledger-labs/fabric-token-sdk · Issue #1586</p>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-title">fabric-smart-client · Squirrel Migration Epic</span>
+        <span class="work-tag">4 PRs Merged</span>
+      </div>
+      <p class="work-desc">Completed the full squirrel SQL query builder migration across fabric-smart-client: SignerInfoStore (#1199), AuditInfoStore (#1258, "solid PR!" — Marcus), EnvelopeStore (#1235), and VaultStore (#1301) — with a reusable <code>ApplyToSquirrel</code> pagination helper and SELECT query migration throughout.</p>
+      <p class="work-meta">hyperledger-labs/fabric-smart-client · Issue #1159 · Reviewed by Marcus Brandenburger</p>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-title">Chaos Mesh · Composite Action Refactor</span>
+        <span class="work-tag">PR #5000</span>
+      </div>
+      <p class="work-desc">Replaced duplicated build workflow steps with a reusable GitHub Actions composite action at <code>.github/actions/build-chaos-mesh-build-env/action.yml</code>, following maintainer guidance to prefer composite over reusable workflows for this use case.</p>
+      <p class="work-meta">chaos-mesh/chaos-mesh · CNCF</p>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-title">Volcano · Priority Queue Unit Tests</span>
+        <span class="work-tag">PR #5403</span>
+      </div>
+      <p class="work-desc">Authored unit tests for <code>BuildVictimsPriorityQueue</code> in Volcano's scheduler, demonstrating genuine understanding of the preemption logic. Also identified and filed a nil-dereference bug in the same function as a follow-up issue.</p>
+      <p class="work-meta">volcano-sh/volcano · CNCF</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <p class="section-label reveal">// personal builds</p>
+  <h2 class="section-title reveal">Things I made to understand things.</h2>
+  <div class="projects-grid">
+
+    <a href="https://sid200727.github.io/ai-multisig-wallet" class="project-card reveal" target="_blank" rel="noopener">
+      <div class="project-icon">🔐</div>
+      <div class="project-name">AI Multi-Sig Wallet</div>
+      <p class="project-desc">Live demo of the boolpolicy concept: a multi-signature wallet where spending rules are defined as boolean identity policies, evaluated by an AI engine powered by Google Gemini.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Gemini API</span>
+        <span class="tech-badge">Boolean Policy</span>
+        <span class="tech-badge">GitHub Pages</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/sid200727" class="project-card reveal" target="_blank" rel="noopener">
+      <div class="project-icon">🏥</div>
+      <div class="project-name">MediHive</div>
+      <p class="project-desc">Full-stack medical records management app with role-based access, JWT auth, and a PostgreSQL backend — built as a real-world application of full-stack concepts.</p>
+      <div class="project-tech">
+        <span class="tech-badge">React.js</span>
+        <span class="tech-badge">Django</span>
+        <span class="tech-badge">PostgreSQL</span>
+        <span class="tech-badge">JWT</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/sid200727" class="project-card reveal" target="_blank" rel="noopener">
+      <div class="project-icon">🤖</div>
+      <div class="project-name">Obstacle-Avoidance Robot</div>
+      <p class="project-desc">Arduino-based autonomous robot with ultrasonic sensors for real-time obstacle detection and avoidance — the project that started a robotics obsession.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Arduino</span>
+        <span class="tech-badge">C++</span>
+        <span class="tech-badge">Ultrasonic Sensing</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/sid200727" class="project-card reveal" target="_blank" rel="noopener">
+      <div class="project-icon">📊</div>
+      <div class="project-name">TokenStore SQL Benchmarks</div>
+      <p class="project-desc">Baseline benchmark suite for fabric-token-sdk's SQL TokenStore queries — establishing performance baselines to guide future storage optimization work.</p>
+      <div class="project-tech">
+        <span class="tech-badge">Go</span>
+        <span class="tech-badge">SQL</span>
+        <span class="tech-badge">Benchmarking</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-label reveal">// reach out</p>
+  <h2 class="section-title reveal">Let's build something.</h2>
+  <div class="contact-inner reveal">
+    <div class="contact-left">
+      <p>I'm always open to conversations about open-source infrastructure, distributed systems, robotics research, or interesting engineering problems. Currently a first-year student actively contributing to production systems — happy to connect.</p>
+      <div class="contact-links">
+        <a href="https://github.com/sid200727" class="contact-link" target="_blank" rel="noopener">
+          <span class="contact-link-label">GitHub</span>
+          github.com/sid200727
+        </a>
+        <a href="https://www.linkedin.com/in/siddhi-khandelwal" class="contact-link" target="_blank" rel="noopener">
+          <span class="contact-link-label">LinkedIn</span>
+          Siddhi Khandelwal
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Siddhi Khandelwal · Bengaluru, India</span>
+  <span>Built with intention, not a template.</span>
+</footer>
+
+<script>
+  // ── Floating bot ──
+  const botWrap = document.getElementById('bot-wrap');
+  const bubble  = document.getElementById('bot-bubble');
+  const eyeL    = document.getElementById('bot-eye-l');
+  const eyeR    = document.getElementById('bot-eye-r');
+  const mouth   = document.getElementById('bot-mouth');
+  const chest   = document.getElementById('bot-chest');
+  const antDot  = document.getElementById('bot-antenna-dot');
+
+  const msgs = [
+    'hello! 👋', 'nice portfolio!', 'go build something.',
+    'open source ❤️', 'keep shipping!', 'psst — hire her.',
+    'fabric-token-sdk 🚀', 'distributed systems!', '*bleep bloop*',
+    'drag me around!', 'still reading? 👀'
+  ];
+  let msgIdx = 0, bubbleTimer = null;
+
+  // Float animation via JS (always visible, no z-index fight)
+  let floatY = 0, floatDir = 1, floatFrame = 0;
+  let isDragging = false, dragOffX = 0, dragOffY = 0;
+  let posX = window.innerWidth  - 112;
+  let posY = window.innerHeight - 112;
+
+  function applyPos() {
+    botWrap.style.left = posX + 'px';
+    botWrap.style.top  = posY + 'px';
+    botWrap.style.right  = 'auto';
+    botWrap.style.bottom = 'auto';
+  }
+  applyPos();
+
+  function floatLoop() {
+    if (!isDragging) {
+      floatFrame += 0.03;
+      floatY = Math.sin(floatFrame) * 7;
+      botWrap.style.transform = `translateY(${floatY}px)`;
+    }
+    // chest pulse
+    const p = 0.5 + 0.5 * Math.sin(floatFrame * 2);
+    chest.setAttribute('opacity', 0.3 + p * 0.6);
+    antDot.setAttribute('r', 3 + p * 1.2);
+    requestAnimationFrame(floatLoop);
+  }
+  floatLoop();
+
+  // show bubble
+  function showBubble(text) {
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 2800);
+  }
+
+  function doSmile() {
+    mouth.setAttribute('d', 'M24 42 Q40 54 56 42');
+    eyeL.setAttribute('r', '6.8'); eyeR.setAttribute('r', '6.8');
+    setTimeout(() => {
+      mouth.setAttribute('d', 'M28 44 Q40 50 52 44');
+      eyeL.setAttribute('r', '5.5'); eyeR.setAttribute('r', '5.5');
+    }, 700);
+  }
+
+  // drag tracking
+  let dragStartX = 0, dragStartY = 0, hasDragged = false;
+  let ptrOffX = 0, ptrOffY = 0;
+
+  botWrap.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    hasDragged = false;
+    const rect = botWrap.getBoundingClientRect();
+    ptrOffX = e.clientX - rect.left;
+    ptrOffY = e.clientY - rect.top;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    botWrap.setPointerCapture(e.pointerId);
+  });
+
+  botWrap.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) hasDragged = true;
+    if (hasDragged) {
+      posX = e.clientX - ptrOffX;
+      posY = e.clientY - ptrOffY;
+      posX = Math.max(0, Math.min(window.innerWidth  - 90, posX));
+      posY = Math.max(0, Math.min(window.innerHeight - 90, posY));
+      applyPos();
+    }
+  });
+
+  botWrap.addEventListener('pointerup', (e) => {
+    isDragging = false;
+    if (!hasDragged) {
+      // it's a real click
+      msgIdx = (msgIdx + 1) % msgs.length;
+      showBubble(msgs[msgIdx]);
+      doSmile();
+    }
+    hasDragged = false;
+  });
+
+  // eyes follow cursor
+  document.addEventListener('mousemove', (e) => {
+    const rect = botWrap.getBoundingClientRect();
+    const cx = rect.left + 40, cy = rect.top + 34;
+    const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const dist = Math.min(2.5, Math.hypot(e.clientX - cx, e.clientY - cy) / 60);
+    const ex = Math.cos(angle) * dist, ey = Math.sin(angle) * dist;
+    document.querySelectorAll('#bot-eye-l ~ circle, #bot-eye-r ~ circle').forEach((p, i) => {
+      const base = i === 0 ? [31, 32.5] : [53, 32.5];
+      p.setAttribute('cx', base[0] + ex);
+      p.setAttribute('cy', base[1] + ey);
+    });
+  });
+
+  // greet after 2s
+  setTimeout(() => showBubble(msgs[0]), 2000);
+
+  // ── Terminal typing animation ──
+  const lines = [
+    { type: 'cmd', prompt: '~/dev', text: 'whoami' },
+    { type: 'out', text: 'siddhi — b.tech cse (ai/ml/ds) · open-source contributor' },
+    { type: 'cmd', prompt: '~/dev', text: 'cat current_focus.txt' },
+    { type: 'out', text: 'hyperledger-labs/fabric-token-sdk  →  PR #1778 in review' },
+    { type: 'out', text: 'cncf/volcano                       →  scheduler contributions' },
+    { type: 'cmd', prompt: '~/dev', text: 'echo $APPROACH' },
+    { type: 'out', text: 'quality over volume · understand before implementing', hi: true },
+  ];
+
+  const container = document.getElementById('term-content');
+  let li = 0, ci = 0;
+  let currentEl = null;
+
+  function nextLine() {
+    if (li >= lines.length) {
+      const cursor = document.createElement('span');
+      cursor.id = 'cursor';
+      container.appendChild(cursor);
+      return;
+    }
+    const line = lines[li];
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    if (line.type === 'cmd') {
+      div.innerHTML = `<span class="term-prompt">${line.prompt} $</span> <span class="term-cmd"></span>`;
+      currentEl = div.querySelector('.term-cmd');
+    } else {
+      div.className += ` term-out${line.hi ? ' hi' : ''}`;
+      currentEl = div;
+    }
+    container.appendChild(div);
+    ci = 0;
+    typeChar(line);
+  }
+
+  function typeChar(line) {
+    const txt = line.type === 'cmd' ? line.text : line.text;
+    if (ci < txt.length) {
+      currentEl.textContent += txt[ci++];
+      setTimeout(() => typeChar(line), line.type === 'cmd' ? 55 : 18);
+    } else {
+      li++;
+      setTimeout(nextLine, line.type === 'cmd' ? 300 : 80);
+    }
+  }
+
+  setTimeout(nextLine, 1200);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
